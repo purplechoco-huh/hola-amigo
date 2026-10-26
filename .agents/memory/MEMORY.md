@@ -1,0 +1,1 @@
+- [Study resource catalog](study-resource-catalog.md) — First Year subjects were confirmed with Disaster Management excluded; Supabase remains required.
