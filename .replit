@@ -22,8 +22,4 @@ timeoutMs = 20000
 [userenv]
 
 [userenv.shared]
-ADMIN_EMAILS = "blugeekedout@gmail.com"
-SUPABASE_PUBLISHABLE_KEY = "sb_publishable_5QJM84RsDSQ8ea-YT00ECg_PvDpeXq7"
-SUPABASE_URL = "https://uhdwhyxktcmoaznhngri.supabase.co"
-VITE_SUPABASE_PUBLISHABLE_KEY = "sb_publishable_5QJM84RsDSQ8ea-YT00ECg_PvDpeXq7"
-VITE_SUPABASE_URL = "https://uhdwhyxktcmoaznhngri.supabase.co"
+

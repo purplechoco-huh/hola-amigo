@@ -1,0 +1,112 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  --bg-page: #f1f9f8;
+  --bg-card: #fbfefd;
+  --text-main: #123c52;
+  --text-muted: #5e7d87;
+  --border-subtle: #d4e4e3;
+  --teal-primary: #145b76;
+  --teal-hover: #0d4d67;
+}
+
+.dark {
+  color-scheme: dark;
+  --bg-page: #0f1c21;
+  --bg-card: #15262c;
+  --text-main: #e8f3f2;
+  --text-muted: #8ca5ab;
+  --border-subtle: #223840;
+  --teal-primary: #2ea3b7;
+  --teal-hover: #48bbcf;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  font-family: var(--font-dm-sans), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-display {
+  font-family: var(--font-manrope), system-ui, sans-serif;
+}
+
+.font-mono {
+  font-family: var(--font-space-mono), monospace;
+}
+
+.wave-pattern {
+  background-image: radial-gradient(ellipse at 30% 115%, rgba(121, 208, 195, 0.19), transparent 50%),
+                    radial-gradient(ellipse at 92% 8%, rgba(100, 188, 213, 0.17), transparent 35%);
+}
+
+.dark .wave-pattern {
+  background-image: radial-gradient(ellipse at 30% 115%, rgba(46, 163, 183, 0.12), transparent 50%),
+                    radial-gradient(ellipse at 92% 8%, rgba(20, 91, 118, 0.22), transparent 35%);
+}
+
+.field {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  border: 1px solid #cddfdb;
+  border-radius: 12px;
+  background: #f8fcfb;
+  padding: 10px 14px;
+  color: #244f5b;
+  font-size: 13px;
+  outline: none;
+  transition: border-color 0.18s, box-shadow 0.18s;
+}
+
+.dark .field {
+  border-color: #2c4750;
+  background: #172c33;
+  color: #e2f1f0;
+}
+
+.field:focus {
+  border-color: #58a2a5;
+  box-shadow: 0 0 0 3px rgba(94, 173, 169, 0.18);
+}
+
+.field::placeholder {
+  color: #90a8aa;
+}
+
+.page-enter {
+  animation: enter 0.45s cubic-bezier(0.2, 0.75, 0.25, 1) both;
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Custom scrollbar hiding */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

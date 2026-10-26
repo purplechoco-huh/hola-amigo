@@ -1,11 +1,3 @@
 {
-  "framework": "vite",
-  "buildCommand": "pnpm --filter @workspace/study-resources run build",
-  "outputDirectory": "artifacts/study-resources/dist/public",
-  "rewrites": [
-    {
-      "source": "/(.*)",
-      "destination": "/index.html"
-    }
-  ]
+  "framework": "nextjs"
 }

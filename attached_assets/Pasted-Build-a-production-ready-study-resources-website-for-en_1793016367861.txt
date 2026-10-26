@@ -1,0 +1,44 @@
+Build a production-ready study-resources website for engineering students. Students browse and download previous-year question papers and notes, and can submit their own papers for review. I (the admin) upload and manage files directly from a private admin panel, with no Google Drive links needed. Deploy on Vercel. Ask me any clarifying questions first, then build it.
+
+Do not add any credits, author names, attributions, "made by" or "maintained by" lines anywhere on the site (pages, footer, file cards, metadata or admin screens). Do not mention any college or institution name anywhere on the site (header, footer, About page, page titles, metadata, Open Graph tags, emails or admin screens). Use a neutral site name, "Study Resources" by default, defined in a single config file so I can change it.
+
+## 1. Tech stack
+- Next.js (App Router) + TypeScript + Tailwind CSS.
+- Supabase for Postgres (catalog + submissions), Storage (files) and Auth (admin login only). Provide SQL migrations and Row Level Security policies.
+- Mobile-first, fast, accessible, dark mode toggle. No login for students. The header shows the site name only.
+
+## 2. Information architecture
+Home page: two big entry cards, "First Year" and "Second Year Onwards", plus a global search bar over subjects and resources.
+
+### First Year (common to all departments, NO department selection and NO semester selection)
+Navigation: First Year -> Subject -> Resource type -> Files.
+- The First Year page shows ALL first-year subjects at once in a single searchable grid. There is no semester step, and no Physics/Chemistry cycle badges.
+- Add filter chips above the grid: All, Common, Computer/IT, Civil, Mechanical, E&TC. Branch-specific subjects carry a small branch tag.
+- Subjects (seed from data/subjects.json; verify with me):
+  - Common: Mathematics-I, Mathematics-II, Programming in C (PIC), Python Programming (PP), Life Skill-I (LS-I), Life Skill-II (LS-II), DM (Disaster Management, confirm with me), Engineering Physics, Engineering Chemistry, Engineering Mechanics and Applications (EMA), Basics of Electrical and Electronics Engineering (BEEE), Engineering Graphics and Applications (EGA), Design Thinking and Idea Lab (DTIL), Indian Knowledge System (IKS), Workshop (WS), Communication Skill (CS)
+  - Branch-specific: Fundamentals of Computer Engineering (FCE, Computer/IT), Fundamentals of Civil Engineering (ECE, Civil), CAD (Computer/IT), Engineering Thermodynamics (ETD, Mechanical), Digital Circuits (DC, E&TC)
+- Each subject is a card showing its full name and abbreviation.
+
+### Second Year Onwards (semester-wise)
+Navigation: Year (SY / TY / Final Year) -> Department -> Semester (Semester 1 / Semester 2) -> Subject -> Resource type -> Files.
+Departments: Computer Engineering, Information Technology, Electronics & Telecommunication (E&TC), Mechanical, Civil.
+- ONLY Computer Engineering is live. All others show a disabled card with a "Coming Soon" badge.
+- Departments have a `live` boolean in the database. I can enable one from the admin panel, with no code changes.
+- Seed Computer Engineering SY Semester 1 with these real subjects (editable in admin):
+  - Discrete Structures (DS)
+  - Data Structures (DataS)
+  - Object Oriented Programming & Computer Graphics (OOP&CG)
+  - Digital Electronics and Computer Organization (DE&CO)
+  - Web Technology (WT, practical subject)
+  - Entrepreneurship Development (ED)
+  - Universal Human Values (UHV)
+  - Open Elective group, with "Digital Marketing (OE-DM)" as its first option (I will add more electives in admin)
+- Computer Engineering SY Semester 2, TY and Final Year are created empty. Empty semesters show "Subjects will be added soon". I will add their subjects from the admin panel.
+
+## 3. Resource types (per subject)
+1. Question Papers, in two tabs: "Unit Test 1 (UT1)" and "Summative Assessment (SA)". Each has an academic year (e.g. 2024-25) with filter and sort by year.
+2. Notes: title and optional unit/chapter.
+Each file card shows title, type, academic year, file size and download count, with "Preview" and a clearly visible "Download" button. Downloads work for everyone, with no login. Preview uses an in-page PDF viewer with a download fallback on mobile. Support PDF, plus JPG/PNG (images of papers) which are previewed inline. Increment a download counter on each download.
+
+## 4. Student submissions (public upload, moderated)
+- A "Submit a Paper /
