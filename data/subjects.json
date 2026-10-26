@@ -1,0 +1,22 @@
+[
+  { "name": "Mathematics-I", "abbreviation": "M-I", "branch": "Common" },
+  { "name": "Mathematics-II", "abbreviation": "M-II", "branch": "Common" },
+  { "name": "Programming in C", "abbreviation": "PIC", "branch": "Common" },
+  { "name": "Python Programming", "abbreviation": "PP", "branch": "Common" },
+  { "name": "Life Skill-I", "abbreviation": "LS-I", "branch": "Common" },
+  { "name": "Life Skill-II", "abbreviation": "LS-II", "branch": "Common" },
+  { "name": "Engineering Physics", "abbreviation": "EP", "branch": "Common" },
+  { "name": "Engineering Chemistry", "abbreviation": "EC", "branch": "Common" },
+  { "name": "Engineering Mechanics and Applications", "abbreviation": "EMA", "branch": "Common" },
+  { "name": "Basics of Electrical and Electronics Engineering", "abbreviation": "BEEE", "branch": "Common" },
+  { "name": "Engineering Graphics and Applications", "abbreviation": "EGA", "branch": "Common" },
+  { "name": "Design Thinking and Idea Lab", "abbreviation": "DTIL", "branch": "Common" },
+  { "name": "Indian Knowledge System", "abbreviation": "IKS", "branch": "Common" },
+  { "name": "Workshop", "abbreviation": "WS", "branch": "Common" },
+  { "name": "Communication Skill", "abbreviation": "CS", "branch": "Common" },
+  { "name": "Fundamentals of Computer Engineering", "abbreviation": "FCE", "branch": "Computer/IT" },
+  { "name": "Fundamentals of Civil Engineering", "abbreviation": "ECE", "branch": "Civil" },
+  { "name": "CAD", "abbreviation": "CAD", "branch": "Computer/IT" },
+  { "name": "Engineering Thermodynamics", "abbreviation": "ETD", "branch": "Mechanical" },
+  { "name": "Digital Circuits", "abbreviation": "DC", "branch": "E&TC" }
+]

@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "Study Resources"
+description = "A mobile-friendly study library for engineering students to find and download past papers and notes, submit papers for review, and let admins manage resources."
+version = "1.0.0"
+id = "artifacts/study-resources"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 18889
+
+[services.development]
+run = "pnpm --filter @workspace/study-resources run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/study-resources", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/study-resources/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "18889"
+BASE_PATH = "/"
