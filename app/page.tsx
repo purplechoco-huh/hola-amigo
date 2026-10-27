@@ -1,6 +1,12 @@
 import Link from "next/link";
 import { ArrowRight, BookOpen, Layers3 } from "lucide-react";
 import { GlobalSearch } from "@/components/global-search";
+import {
+  HERO_BADGE,
+  HERO_TITLE_LINE1,
+  HERO_TITLE_LINE2,
+  HERO_DESCRIPTION,
+} from "@/config/site";
 
 export default function HomePage() {
   return (
@@ -12,17 +18,17 @@ export default function HomePage() {
           <div className="page-enter relative z-10">
             <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-[#c7e3dd] dark:border-[#25454d] bg-[#e6f5f1] dark:bg-[#162c33] px-3.5 py-2 text-[11px] font-bold tracking-wide text-[#387981] dark:text-[#6ec5b3]">
               <span className="h-1.5 w-1.5 rounded-full bg-[#56ae9c]" />
-              A clearer path through your coursework
+              {HERO_BADGE}
             </div>
 
             <h1 className="font-display max-w-[670px] text-[46px] font-extrabold leading-[.99] tracking-[-.065em] text-[#123c52] dark:text-[#e8f3f2] sm:text-[60px] lg:text-[72px]">
-              Good notes.
+              {HERO_TITLE_LINE1}
               <br />
-              <span className="text-[#19728a] dark:text-[#41b2c4]">Better next steps.</span>
+              <span className="text-[#19728a] dark:text-[#41b2c4]">{HERO_TITLE_LINE2}</span>
             </h1>
 
             <p className="mt-6 max-w-[515px] text-[15px] leading-7 text-[#5e7d87] dark:text-[#90abb2]">
-              A growing library of past papers and notes, gathered to make the next study session feel a little more manageable.
+              {HERO_DESCRIPTION}
             </p>
 
             <div className="mt-8">
