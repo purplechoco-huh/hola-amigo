@@ -1,109 +1,114 @@
 # Study Resources
 
-A fast, mobile-first study-resources web application for engineering students to browse, preview, and download previous-year question papers and handwritten study notes, with a moderated submission pipeline for student contributions.
+A fast, mobile-first web app where engineering students can browse, preview and download previous-year question papers and handwritten notes. Student contributions go through a moderated submission pipeline.
+
+## Contents
+
+- [Features](#features)
+- [Tech Stack](#tech-stack)
+- [Getting Started](#getting-started)
+- [Database Setup](#database-setup)
+- [Admin Access](#admin-access)
+- [Deployment](#deployment)
+
+## Features
+
+- **Browse, preview and download** question papers and handwritten notes
+- **Student submissions** that are moderated before publishing
+- **Admin portal** restricted to an email allowlist
+- **Mobile-first** design with native dark mode
+- **Private file storage** and Row Level Security on all tables
+- **Optional CAPTCHA** with Cloudflare Turnstile
+
+### Catalog coverage
+
+| Area | Status |
+| --- | --- |
+| Departments | Computer Engineering is live; four others are coming soon |
+| First Year | 20 foundation subjects |
+| Second Year | Computer Engineering, Semester 1 subjects |
+| Third and Final Year | Academic years seeded |
 
 ## Tech Stack
 
-- **Framework:** Next.js 14 (App Router) + TypeScript
-- **Styling:** Tailwind CSS (with native dark mode support)
-- **Backend & Database:** Supabase (PostgreSQL, Storage, Auth)
-- **Deployment:** Vercel
-
----
+| Layer | Technology |
+| --- | --- |
+| Framework | Next.js 14 (App Router), TypeScript |
+| Styling | Tailwind CSS |
+| Backend | Supabase (PostgreSQL, Storage, Auth) |
+| Hosting | Vercel |
 
 ## Getting Started
 
-### 1. Prerequisites
+### Prerequisites
 
 - Node.js 18.17+ or 20+
-- A free [Supabase](https://supabase.com) project
-- (Optional) A [Cloudflare Turnstile](https://www.cloudflare.com/products/turnstile/) site key and secret key for CAPTCHA verification
+- A [Supabase](https://supabase.com) project (the free tier works)
+- Optional: [Cloudflare Turnstile](https://www.cloudflare.com/products/turnstile/) keys
 
-### 2. Configure Environment Variables
-
-Copy `.env.example` to `.env.local`:
+### Installation
 
 ```bash
+git clone <your-repo-url>
+cd <your-repo-folder>
+npm install
 cp .env.example .env.local
 ```
 
-Fill in your actual project values:
+### Environment variables
 
-```env
-# Public Supabase credentials
-NEXT_PUBLIC_SUPABASE_URL=https://your-project.supabase.co
-NEXT_PUBLIC_SUPABASE_ANON_KEY=your-supabase-anon-key
+Fill in `.env.local`:
 
-# Server-only service role key (Never prefix with NEXT_PUBLIC_)
-SUPABASE_SERVICE_ROLE_KEY=your-supabase-service-role-key
+| Variable | Required | Description |
+| --- | --- | --- |
+| `NEXT_PUBLIC_SUPABASE_URL` | Yes | Supabase project URL |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Yes | Public anon key |
+| `SUPABASE_SERVICE_ROLE_KEY` | Yes | **Server only.** Never prefix with `NEXT_PUBLIC_` |
+| `ADMIN_EMAILS` | Yes | Comma-separated admin emails (case-insensitive) |
+| `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | Optional in local dev | Turnstile site key |
+| `TURNSTILE_SECRET_KEY` | Optional in local dev | Turnstile secret key |
 
-# Admin emails allowlist for /admin portal (comma-separated, case-insensitive)
-ADMIN_EMAILS=admin@example.com
+> [!WARNING]
+> Never commit `.env.local`. The service role key bypasses Row Level Security.
 
-# Cloudflare Turnstile (optional in local dev)
-NEXT_PUBLIC_TURNSTILE_SITE_KEY=your-turnstile-site-key
-TURNSTILE_SECRET_KEY=your-turnstile-secret-key
-```
+### Run locally
 
-### 3. Install Dependencies & Run
+Complete the [database setup](#database-setup), then start the app:
 
 ```bash
-npm install
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) to view the application.
+Open [http://localhost:3000](http://localhost:3000).
 
----
+## Database Setup
 
-## Supabase Database & Storage Setup
+In the **Supabase SQL Editor**, run the files in `supabase/migrations/` **in this order**:
 
-Run the SQL migration files in `supabase/migrations/` in exact sequential order using the **Supabase SQL Editor**:
+| # | File | What it does |
+| --- | --- | --- |
+| 1 | `202610260001_study_resources_schema.sql` | Creates the tables, First/Second Year structure constraint, RLS, download counter function and storage buckets |
+| 2 | `202610260002_seed_catalog.sql` | Seeds departments, academic years and subjects (Disaster Management is excluded) |
 
-1. `supabase/migrations/202610260001_study_resources_schema.sql`
-   - Creates `departments`, `years`, `subjects`, `files`, `submissions` tables.
-   - Enforces the First Year vs Second Year structure check constraint.
-   - Enables Row Level Security (RLS) on all tables.
-   - Creates the `increment_file_download` stored procedure.
-   - Creates the two private storage buckets: `public-files` and `submissions`.
+### Verify storage buckets
 
-2. `supabase/migrations/202610260002_seed_catalog.sql`
-   - Seeds all 5 departments (Computer Engineering live, others Coming Soon).
-   - Seeds academic years (SY, TY, Final Year).
-   - Seeds all 20 First Year foundation subjects (Disaster Management is excluded).
-   - Seeds Computer Engineering SY Semester 1 subjects.
+Under **Storage** in the Supabase Dashboard, check both buckets:
 
-3. (Optional) `supabase/migrations/202610260003_sample_data.sql`
-   - Inserts safe fake question papers and notes for UI testing.
-   - Easy to remove anytime: `DELETE FROM public.files WHERE title LIKE '[SAMPLE FAKE DATA]%';`
+| Bucket | Visibility | Max file size |
+| --- | --- | --- |
+| `public-files` | Private | 20 MB |
+| `submissions` | Private | 20 MB |
 
-### Confirm Storage Buckets
+## Admin Access
 
-In the Supabase Dashboard -> **Storage**:
-- Verify `public-files` is **Private** (Max 20 MB).
-- Verify `submissions` is **Private** (Max 20 MB).
+1. In Supabase, go to **Authentication → Users → Add User → Create User**.
+2. Enter your admin email and a strong password.
+3. Add that exact email to `ADMIN_EMAILS` (in `.env.local` and on Vercel).
+4. Sign in at `/admin/login`.
 
----
+## Deployment
 
-## Admin Portal Access
-
-1. In Supabase Dashboard -> **Authentication** -> **Users**, click **Add User** -> **Create User**.
-2. Enter your admin email and a secure password.
-3. Add the exact email address to `ADMIN_EMAILS` in `.env.local` (and in Vercel Environment Variables).
-4. Navigate to `/admin/login` on the site and sign in.
-
----
-
-## Deployment to Vercel
-
-1. Push your repository to a **Private** GitHub repository.
-2. Import the project into Vercel.
-3. Framework Preset: **Next.js** (detected automatically).
-4. Add all environment variables in the Vercel Project Settings **before** the initial deployment:
-   - `NEXT_PUBLIC_SUPABASE_URL`
-   - `NEXT_PUBLIC_SUPABASE_ANON_KEY`
-   - `SUPABASE_SERVICE_ROLE_KEY`
-   - `ADMIN_EMAILS`
-   - `NEXT_PUBLIC_TURNSTILE_SITE_KEY`
-   - `TURNSTILE_SECRET_KEY`
-5. Click **Deploy**.
+1. Push the repository to GitHub (private recommended).
+2. Import the project into Vercel. **Next.js** is detected automatically.
+3. Add all the [environment variables](#environment-variables) **before** the first deployment.
+4. Click **Deploy**.
